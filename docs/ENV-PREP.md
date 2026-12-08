@@ -10,6 +10,8 @@ instead of asking me to redo these steps.
   `.env.example` is committed with the same three keys and empty values.
 - `.gitignore` already ignores `.env*`, so `.env.local` never reaches git. Verified with `git status`.
 - `lib/brand.ts` and `app/page.tsx` exist from phase 3, and `npm run typecheck` passes.
+- Phase 5.3 packages are installed: `@supabase/supabase-js` 2.120.0 and `@supabase/ssr` 0.12.7. Supabase CLI is available as `npx supabase` (3.5.0), not yet linked to the project.
+- Connectivity checked from this machine with the publishable key: `auth/v1/health` answers as GoTrue v2.199.0, and `rest/v1/profiles` returns PGRST205 (table not found), which proves the key is accepted and the database is still empty. `npm run typecheck` still passes after the install.
 
 ## Supabase (project `safqa-eu`)
 
