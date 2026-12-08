@@ -48,3 +48,9 @@ The user first refused a postal address and refused the Gmail-sender workaround,
 - Free: free domain from DigitalPlat (.dpdns.org / .us.kg, supports custom nameservers) or eu.org (manual approval, slow), plus Cloudflare free DNS, plus Mailjet domain validation by TXT record. No card and no postal address. Blocked in practice by DigitalPlat needing a GitHub account, and GitHub signup is blocked from this environment.
 - Paid: about $11.81/year for a .com at Porkbun, paid by the client's card or an Egyptian prepaid card in his name. Cloudflare DNS free, and Resend (3,000/month, 100/day, no address) becomes usable once we own a domain.
 - Do not buy anything and do not sign up for anything paid until the user decides.
+
+## Phase 24 notes
+- Font: IBM Plex Sans Arabic (locked in brand direction 1), not the protocol's Cairo. Same mechanism (`next/font/google` + `--font-*` variable), brand consistency wins.
+- Brand palette mapped onto shadcn tokens in `:root` (primary #0F766E, foreground #0B1F3A, border #E2E8F0, destructive #B91C1C, accent/warning #B45309). Extra tokens `--color-ink/surface/warning/warm` available as utilities.
+- RTL gotcha: Latin sentences inside an RTL page put the trailing period on the left. Any English-only block needs `dir="ltr"`.
+- `app/design/page.tsx` is internal and must be deleted before the public deploy.
