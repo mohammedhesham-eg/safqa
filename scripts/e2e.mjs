@@ -66,6 +66,7 @@ const evaluate = async (expression) => {
 
 await send("Page.enable");
 await send("Runtime.enable");
+await send("DOM.enable");
 await send("Page.navigate", { url: job.url });
 await sleep(1200);
 
@@ -103,6 +104,11 @@ for (const step of job.steps) {
       return "clicked text";
     })()`);
     results.push({ clickText: step.clickText, out });
+  } else if (step.file) {
+    const root = await send("DOM.getDocument", { depth: -1 });
+    const found = await send("DOM.querySelector", { nodeId: root.root.nodeId, selector: step.file.selector });
+    await send("DOM.setFileInputFiles", { files: [step.file.path], nodeId: found.nodeId });
+    results.push({ file: step.file.path });
   } else if (step.goto) {
     await send("Page.navigate", { url: step.goto });
     await sleep(step.wait ?? 1500);

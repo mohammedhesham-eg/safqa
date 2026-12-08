@@ -112,3 +112,11 @@ Types regenerated: lib/database.types.ts is now 416 lines with all six tables.
 - Verified with a real signed-in seller account driven in headless Chrome: login, open the form, fill it, submit, and land on /seller/businesses/<id>/documents. The row is in the database as draft with asking_price_egp 850000 and the seller's own profile role 'seller'.
 - Security check that matters: the same form submitted while signed in as a buyer is refused by RLS ("مقدرناش نحفظ البيزنس") and no row is created, because businesses_insert_own requires the profile role to be seller.
 - Test accounts (created with the Admin API, confirmed without spending an email): seller mhmdhesham724+safqaseller@gmail.com, buyer mhmdhesham724+safqatest@gmail.com. Passwords live in /tmp files only.
+
+### Phase 31.4/31.5 and phase 32 - seller dashboard, submit for review, documents and photos (verified live)
+- 31.4 app/(seller)/seller/page.tsx lists the seller's listings with Arabic status labels; verified by loading /seller as the seller and seeing the draft row.
+- 31.5 lib/actions/submit.ts plus the submit button. Pressing it flipped the listing from draft to pending in the database, and the page confirmed "اتبعت للمراجعة". The admin notification email is wrapped in a try/catch so a missing email provider never blocks a submission.
+- 32.1 buckets business-documents (private) and business-photos (public) with owner-scoped policies on storage.objects, applied through the management API.
+- 32.2 lib/actions/documents.ts. Uploaded a real PDF from the browser into the commercial register slot; the row landed in business_documents with path <business-id>/commercial_register-<ts>.pdf.
+- 32.3 the documents page lists each kind with its files and the upload control.
+- 32.4 lib/actions/photos.ts and components/business-photo.tsx. Uploaded a real PNG; the public URL answered 200 image/png with no session, while the same public route for the private documents bucket refuses (NoSuchBucket).
