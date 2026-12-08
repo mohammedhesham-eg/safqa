@@ -104,6 +104,18 @@ for (const step of job.steps) {
       return "clicked text";
     })()`);
     results.push({ clickText: step.clickText, out });
+  } else if (step.select) {
+    const sel = JSON.stringify(step.select);
+    const val = JSON.stringify(step.value);
+    const out = await evaluate(`(() => {
+      const el = document.querySelector(${sel});
+      if (!el) return "missing " + ${sel};
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+      setter.call(el, ${val});
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      return "selected:" + el.value;
+    })()`);
+    results.push({ select: step.select, out });
   } else if (step.js) {
     const out = await evaluate(`(async () => { ${step.js} })()`);
     results.push({ js: step.js.slice(0, 60), out });

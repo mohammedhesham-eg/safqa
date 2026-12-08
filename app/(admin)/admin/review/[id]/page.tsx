@@ -1,6 +1,8 @@
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ReviewActions } from "./review-actions";
+import { ValuationForm } from "./valuation-form";
+import { multipleOfAnnualProfit, suggestValuation } from "@/lib/valuation";
 import { GOVERNORATE_LABELS, INDUSTRY_LABELS } from "@/lib/constants";
 
 export default async function ReviewDetail({ params }: { params: Promise<{ id: string }> }) {
@@ -82,6 +84,19 @@ export default async function ReviewDetail({ params }: { params: Promise<{ id: s
       </section>
 
       <ReviewActions businessId={business.id} />
+
+      <ValuationForm
+        businessId={business.id}
+        valuation={business.valuation}
+        note={business.valuation_note}
+        suggestedMultiple={multipleOfAnnualProfit(
+          business.asking_price_egp,
+          business.monthly_profit_egp ?? 0
+        )}
+        suggestion={suggestValuation(
+          multipleOfAnnualProfit(business.asking_price_egp, business.monthly_profit_egp ?? 0)
+        )}
+      />
     </div>
   );
 }

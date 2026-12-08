@@ -128,3 +128,8 @@ Types regenerated: lib/database.types.ts is now 416 lines with all six tables.
 - 33.3 lib/actions/review.ts and review-actions.tsx: approve flipped the listing to approved with reviewed_at/published_at set; reject stored status rejected, the written reason, and reviewed_by. Both confirmed in the database and in the page.
 - Deviation: profiles had no email column, so one was added and backfilled from auth.users and handle_new_user now stores it, because the approve/reject emails need the seller's address and auth.users is not readable from the app.
 - Emails on approve/reject are wrapped in try/catch: the state change is the source of truth and never depends on a mail provider.
+
+### Phase 34 - admin valuation (verified live)
+- 34.1 lib/actions/valuation.ts plus a valuation form on the admin review page. Setting "bargain" with a note saved to the database and the badge rendered on the page with the note under it.
+- 34.2 lib/valuation.ts holds the bands (below value under 1x, bargain under 1.5x, fair up to 3x, overpriced above). Checked against a real listing: 1,200,000 asking against 60,000 monthly profit shows 1.67x on the page, which is what the function should return.
+- 34.3 components/valuation-badge.tsx and valuation-note.tsx, Arabic labels (غالي / لقطة / أقل من قيمته). Nothing renders when a listing has no valuation.
