@@ -79,3 +79,13 @@ Applied 27.1 to 27.6 as written, through the Supabase Management API (SQL Editor
 - businesses has 0 rows
 Behaviour test through the REST API with the publishable key: anon select on businesses returns [] (200), anon insert is rejected with "new row violates row-level security policy".
 Types regenerated: lib/database.types.ts is now 416 lines with all six tables.
+
+### Phase 28 - real email (BLOCKED at 28.3 and 28.6, code done for 28.4/28.5)
+- 28.1 decision taken: Brevo now, domain before delivery.
+- 28.2 done earlier: sender mhmdhesham724@gmail.com is Verified in Brevo.
+- 28.3 blocked: Supabase SMTP needs a Brevo SMTP key, and Brevo gates SMTP keys behind phone verification.
+- Checked again today: Brevo's API keys are gated the same way. The "Generate API key" form opens, and pressing Generate shows "Add a phone number - Verifying your account by phone so you can: ... Create an API key" with text or voice call only. So there is no free send path without the owner's phone or a domain.
+- 28.4 done: lib/email.ts (Brevo transactional API, server only, throws when unconfigured).
+- 28.5 done: lib/emails.ts with 5 Arabic templates, each calling sendEmail.
+- 28.6 cannot run: no way to send a real message, so inbox/Spam and mail-tester checks are pending.
+- .env.example carries BREVO_API_KEY, EMAIL_FROM, EMAIL_FROM_NAME, ADMIN_EMAIL as empty placeholders. Nothing to put in Vercel yet.
