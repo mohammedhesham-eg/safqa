@@ -182,3 +182,9 @@ Types regenerated: lib/database.types.ts is now 416 lines with all six tables.
 - 39.4 app/(admin)/admin/requests/page.tsx, status-form.tsx and lib/actions/request-status.ts. buyer_id references auth.users, not profiles, so buyer names and emails are fetched in a second query instead of an embed.
 - Verified signed in as the admin: the four numbers on /admin read 0 / 1 / 1 / 4 and match the database exactly; /admin/users lists 4 rows with admin, seller and buyer roles; /admin/businesses shows both the approved Cafe and the rejected Pharmacy with Arabic labels; /admin/requests shows the real request with the buyer's phone and the 700,000 budget; changing its status to contacted saved and the row then read "اتواصلنا".
 - Verified the other direction: signed in as the buyer, /admin redirects to /dashboard, and /requests now reads "كلمناك" for that request.
+
+### Phase 40 - errors and states (verified live)
+- 40.1 app/error.tsx (Arabic, retry button, digest shown or "no-code") and app/not-found.tsx, which now offers the browse button as well as home.
+- 40.2 the browse skeleton follows the card layout. It lives at app/(public)/businesses/(browse)/loading.tsx, not at businesses/loading.tsx, because a boundary at the segment root also wraps the detail page and would take its 404 away (see phase 36).
+- 40.3 ActionState.fieldErrors widened to Record<string, string[] | undefined> and one components/form-message.tsx renders every action error or success; the purchase request form uses it.
+- Verified in the browser: a deliberately throwing page (added for the test, then deleted and the app rebuilt) rendered the Arabic error screen with "حصلت مشكلة", the retry button and a digest code. A missing listing answers 404 with the browse button. The list and a real listing still answer 200 after the cleanup build.

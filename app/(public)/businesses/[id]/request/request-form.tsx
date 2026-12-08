@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { FormMessage } from "@/components/form-message";
 
 const initialState: ActionState = {};
 
@@ -54,7 +55,7 @@ export function RequestForm({ businessId }: { businessId: string }) {
         </div>
       </div>
 
-      {state.error ? <p className="text-sm text-destructive">{state.error}</p> : null}
+      <FormMessage error={state.error} />
 
       <Button type="submit" disabled={pending}>
         {pending ? "بيتبعت..." : "ابعت الطلب"}
