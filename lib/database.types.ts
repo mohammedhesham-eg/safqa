@@ -199,6 +199,7 @@ export type Database = {
         Row: {
           country: string
           created_at: string
+          email: string | null
           full_name: string | null
           governorate: string | null
           id: string
@@ -209,6 +210,7 @@ export type Database = {
         Insert: {
           country?: string
           created_at?: string
+          email?: string | null
           full_name?: string | null
           governorate?: string | null
           id: string
@@ -218,6 +220,7 @@ export type Database = {
         Update: {
           country?: string
           created_at?: string
+          email?: string | null
           full_name?: string | null
           governorate?: string | null
           id?: string

@@ -120,3 +120,11 @@ Types regenerated: lib/database.types.ts is now 416 lines with all six tables.
 - 32.2 lib/actions/documents.ts. Uploaded a real PDF from the browser into the commercial register slot; the row landed in business_documents with path <business-id>/commercial_register-<ts>.pdf.
 - 32.3 the documents page lists each kind with its files and the upload control.
 - 32.4 lib/actions/photos.ts and components/business-photo.tsx. Uploaded a real PNG; the public URL answered 200 image/png with no session, while the same public route for the private documents bucket refuses (NoSuchBucket).
+
+### Phase 33 - admin review (verified live)
+- Bootstrap: the first admin account was created with the Admin API and promoted in SQL with the profiles_prevent_role_change trigger disabled for that single statement, then re-enabled. That trigger is why no seller can promote themselves.
+- 33.1 app/(admin)/admin/review/page.tsx: the queue listed the pending listing for the admin, and a buyer opening the same URL was sent to /dashboard.
+- 33.2 app/(admin)/admin/review/[id]/page.tsx: full listing data plus a one hour signed link per private document. The signed URL downloaded the PDF (200, application/pdf, 193 bytes).
+- 33.3 lib/actions/review.ts and review-actions.tsx: approve flipped the listing to approved with reviewed_at/published_at set; reject stored status rejected, the written reason, and reviewed_by. Both confirmed in the database and in the page.
+- Deviation: profiles had no email column, so one was added and backfilled from auth.users and handle_new_user now stores it, because the approve/reject emails need the seller's address and auth.users is not readable from the app.
+- Emails on approve/reject are wrapped in try/catch: the state change is the source of truth and never depends on a mail provider.

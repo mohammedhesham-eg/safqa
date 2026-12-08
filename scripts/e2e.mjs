@@ -104,6 +104,9 @@ for (const step of job.steps) {
       return "clicked text";
     })()`);
     results.push({ clickText: step.clickText, out });
+  } else if (step.js) {
+    const out = await evaluate(`(async () => { ${step.js} })()`);
+    results.push({ js: step.js.slice(0, 60), out });
   } else if (step.file) {
     const root = await send("DOM.getDocument", { depth: -1 });
     const found = await send("DOM.querySelector", { nodeId: root.root.nodeId, selector: step.file.selector });
