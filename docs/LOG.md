@@ -133,3 +133,14 @@ Types regenerated: lib/database.types.ts is now 416 lines with all six tables.
 - 34.1 lib/actions/valuation.ts plus a valuation form on the admin review page. Setting "bargain" with a note saved to the database and the badge rendered on the page with the note under it.
 - 34.2 lib/valuation.ts holds the bands (below value under 1x, bargain under 1.5x, fair up to 3x, overpriced above). Checked against a real listing: 1,200,000 asking against 60,000 monthly profit shows 1.67x on the page, which is what the function should return.
 - 34.3 components/valuation-badge.tsx and valuation-note.tsx, Arabic labels (غالي / لقطة / أقل من قيمته). Nothing renders when a listing has no valuation.
+
+### Phase 35 - browse and filters (verified live)
+- 35.1 lib/queries/businesses.ts: PAGE_SIZE 12, exact count, filters industry / governorate / sale_type / price range / title search, sort newest / price asc / price desc, and the status filter is hard-coded to approved inside the query, so a rejected or pending listing can never reach the public page even if a caller passes something else.
+- 35.2 app/(public)/businesses/page.tsx renders the grid, the total, the empty state and the pager.
+- 35.3 components/filter-bar.tsx writes every filter into the URL and drops `page` whenever a filter changes.
+- 35.4 components/pagination.tsx: previous / next plus "page X of Y", and it renders nothing when there is only one page.
+- 35.5 indexes applied through the management API: businesses_status_created_idx, businesses_status_price_idx, businesses_governorate_idx (partial, approved), businesses_industry_idx (partial, approved).
+- Verified against the running production build with the real database:
+  - /businesses lists the approved Cafe in Maadi and does not list the rejected Pharmacy in Nasr City.
+  - ?governorate=Cairo keeps the Cafe; ?governorate=Giza returns the empty state; ?q=Pharmacy returns the empty state (the only Pharmacy listing is rejected, which proves the status filter holds); ?max=500000 returns the empty state against an 850,000 listing.
+  - Pagination tested with 12 temporary approved listings inserted for the test and deleted right after: page 1 showed 12 cards and no Cafe, page 2 showed the Cafe, and both buttons were present. After cleanup the list is back to one listing and the pager renders nothing.
