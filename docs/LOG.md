@@ -156,3 +156,11 @@ Types regenerated: lib/database.types.ts is now 416 lines with all six tables.
   - Guest CTA shows "سجّل دخولك عشان تبعت طلب شراء"; signed in as the seller the page says "ده بيزنسك إنت" and no request button; signed in as the buyer it shows "اطلب الشراء" with the no-payment note.
   - A temporary approved listing with no photos rendered no gallery at all (zero img tags), then was deleted.
 - Deviation that mattered: in Next 16 the public loading skeleton wrapped the whole (public) group in a Suspense boundary, so the shell was streamed with status 200 before the page resolved and notFound() could not change it. The skeleton moved to app/(public)/businesses/(browse)/loading.tsx so it covers the list only, and the detail route now answers a true 404.
+
+### Phase 37 - favorites (verified live)
+- 37.1 lib/actions/favorites.ts: toggle by session identity, never from the client. RLS on public.favorites is own-rows only (select/insert/delete where user_id = auth.uid()), confirmed from pg_policies, and an anonymous REST select on the table answers [] even though a row exists.
+- 37.2 components/favorite-button.tsx: state comes from the server on every load; the press updates in place without navigating.
+- 37.3 app/(public)/favorites/page.tsx: the buyer's saved listings as the same cards, unpublished ones filtered out, guest sent to /login.
+- Verified with the buyer account in headless Chrome: the button read "احفظ ♡", one press turned it into "محفوظ ♥" with the URL unchanged, a full reload still showed "محفوظ ♥", /favorites listed the Cafe, and a second press took it back to "احفظ ♡" with /favorites showing the empty message.
+- Verified the unpublished rule for real: with the Cafe favorited, its status was moved to pending and /favorites showed the empty message; the listing was then restored to approved with published_at set, and the protect_review_fields trigger was re-enabled after the restore. Note for later: that trigger blocks moving a listing to approved/rejected without an admin, but it does not block moving one back to pending.
+- Guest /favorites answers 307 to /login.

@@ -5,6 +5,7 @@ import { GOVERNORATE_LABELS, INDUSTRY_LABELS } from "@/lib/constants";
 import { Gallery } from "./gallery";
 import { ContactLinks } from "./contact";
 import { PurchaseCta } from "./purchase-cta";
+import { FavoriteButton } from "@/components/favorite-button";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -47,6 +48,20 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
     notFound();
   }
 
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const userId = claimsData?.claims?.sub;
+  let saved = false;
+
+  if (userId) {
+    const { data: favorite } = await supabase
+      .from("favorites")
+      .select("business_id")
+      .eq("user_id", userId)
+      .eq("business_id", business.id)
+      .maybeSingle();
+    saved = Boolean(favorite);
+  }
+
   const links = (business.social_links ?? {}) as {
     facebook?: string | null;
     instagram?: string | null;
@@ -70,6 +85,9 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
             : " · بيع كامل"}
         </p>
         <ValuationNote valuation={business.valuation} note={business.valuation_note} />
+        {userId && userId !== business.seller_id ? (
+          <FavoriteButton businessId={business.id} initial={saved} />
+        ) : null}
       </header>
 
       <Gallery businessId={business.id} title={business.title} />
