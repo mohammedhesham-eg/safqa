@@ -1,0 +1,9 @@
+Next.js v16.5.1
+
+> safqa@0.1.0 typecheck
+> tsc --noEmit
+
+
+> safqa@0.1.0 lint
+> eslint
+
