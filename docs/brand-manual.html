@@ -1,0 +1,64 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", sans-serif; color:#0B1F3A; }
+.page { width:210mm; height:297mm; padding:18mm; page-break-after:always; background:#fff; }
+h1 { font-size:34px; margin:0 0 6px; }
+h2 { font-size:20px; margin:22px 0 8px; color:#0F766E; }
+p, li { font-size:13px; line-height:1.8; color:#334155; }
+.brand { display:flex; align-items:center; gap:10px; }
+.mark { width:54px;height:54px;border-radius:12px;background:#0F766E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:600; }
+.muted { color:#475569; font-size:12px; }
+table { width:100%; border-collapse:collapse; margin-top:8px; }
+td, th { border:1px solid #E2E8F0; padding:7px 9px; font-size:12px; text-align:right; }
+.sw { display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #E2E8F0;vertical-align:middle;margin-left:6px; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.card { border:1px solid #E2E8F0; border-radius:10px; padding:12px; background:#F7F8FA; }
+.yes { color:#0F766E; } .no { color:#B91C1C; }
+</style></head><body>
+<div class="page">
+  <div class="brand"><div class="mark">ص</div><div><h1 style="margin:0">صفقة — Safqa</h1><div class="muted">دليل البراند · ديسمبر ٢٠٢٦</div></div></div>
+  <h2>١) اللوجو</h2>
+  <p><b>الفكرة:</b> حرف «ص» ذيله بيتحول لعلامة صح — «اتأكدت قبل ما تشتري».</p>
+  <div class="two">
+    <div class="card"><div class="mark" style="margin-bottom:8px">ص</div><b>الأساسي:</b> ص + علامة صح، لون الحبر #0B1F3A وعلامة الصح #0F766E</div>
+    <div class="card"><b>المساحة الفاضية:</b> حوالين اللوجو مساحة بارتفاع حرف الص، ومفيش أي عنصر تاني جواها</div>
+  </div>
+  <h2>٢) الألوان — نفس أكواد lib/brand.ts بالحرف</h2>
+  <table>
+    <tr><th>الاستخدام</th><th>الكود</th><th>إمتى</th></tr>
+    <tr><td>حبر</td><td><span class="sw" style="background:#0B1F3A"></span>#0B1F3A</td><td>العناوين والنص الأساسي</td></tr>
+    <tr><td>البراند</td><td><span class="sw" style="background:#0F766E"></span>#0F766E</td><td>الأزرار الأساسية وشارة «لقطة» واللينكات</td></tr>
+    <tr><td>خلفية</td><td><span class="sw" style="background:#F7F8FA"></span>#F7F8FA</td><td>خلفية الصفحات</td></tr>
+    <tr><td>حدود</td><td><span class="sw" style="background:#E2E8F0"></span>#E2E8F0</td><td>حدود الكروت والفواصل</td></tr>
+    <tr><td>نص باهت</td><td><span class="sw" style="background:#475569"></span>#475569</td><td>الوصف والتفاصيل الثانوية</td></tr>
+    <tr><td>تحذير</td><td><span class="sw" style="background:#B45309"></span>#B45309</td><td>«غالي» والتنبيهات الهادية</td></tr>
+    <tr><td>خطر</td><td><span class="sw" style="background:#B91C1C"></span>#B91C1C</td><td>الرفض والأخطاء</td></tr>
+    <tr><td>دافي</td><td><span class="sw" style="background:#FFF7ED"></span>#FFF7ED</td><td>خلفيات تنبيه هادية</td></tr>
+  </table>
+  <p class="muted">القاعدة: البراند الأساسي للتفاعل بس، مش للخلفيات الكبيرة.</p>
+  <h2>٣) الخطوط</h2>
+  <p><b>IBM Plex Sans Arabic</b> — 600 للعناوين و400 للنص. <b>Geist Mono</b> للأرقام والأكواد. عنوان صفحة 24–36px، عنوان قسم 18–24px، نص 14–16px، تفاصيل 12–14px. عربي RTL، والأرقام واللينكات الإنجليزية LTR جواها.</p>
+</div>
+<div class="page">
+  <h2>٤) نبرة الكلام</h2>
+  <div class="two">
+    <div class="card"><b class="yes">بنقول</b>
+      <ul><li>«البيزنس ما بيتنشرش غير بعد ما فريقنا يراجعه.»</li><li>«مفيش دفع على الموقع، وفريقنا بيكمّل مع الطرفين.»</li><li>«المستندات الحساسة ما بتظهرش للمشتري.»</li></ul></div>
+    <div class="card"><b class="no">منقولهاش</b>
+      <ul><li>«أفضل منصة في مصر» — كلام مش مثبت.</li><li>«اربح ١٠ أضعاف في شهر» — وعد مش حقيقي.</li><li>«اضغط هنا حالًا!!» — إلحاح بيقلل الثقة.</li></ul></div>
+  </div>
+  <h2>٥) الصور</h2>
+  <div class="two">
+    <div class="card"><b class="yes">تناسب</b><p>صور حقيقية للبيزنس نفسه: المكان، الفريق، الشغل. إضاءة طبيعية. 4:3 للكروت و16:9 لصفحة البيزنس.</p></div>
+    <div class="card"><b class="no">ما تناسبش</b><p>صور ستوك لمصافحات، صور مشوشة، أو صور فيها لوجو براند تاني واضح.</p></div>
+  </div>
+  <h2>٦) أمثلة تطبيق</h2>
+  <div class="two">
+    <img src="shots/guest-businesses.png" style="width:100%;border:1px solid #E2E8F0;border-radius:8px">
+    <img src="shots/guest-business.png" style="width:100%;border:1px solid #E2E8F0;border-radius:8px">
+  </div>
+  <p class="muted" style="margin-top:14px">صفقة · Made by Mohamed Hesham</p>
+</div>
+</body></html>
