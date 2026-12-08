@@ -1,0 +1,41 @@
+# Environment prep done ahead of Claude's phases
+
+Facts verified live on 2026-12-08 between phase 3 and phase 4. Claude should read this
+instead of asking me to redo these steps.
+
+## Already done, do not redo
+
+- `.env.local` exists at the project root with exactly the three variables from phase 5.2:
+  `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`.
+  `.env.example` is committed with the same three keys and empty values.
+- `.gitignore` already ignores `.env*`, so `.env.local` never reaches git. Verified with `git status`.
+- `lib/brand.ts` and `app/page.tsx` exist from phase 3, and `npm run typecheck` passes.
+
+## Supabase (project `safqa-eu`)
+
+- Ref `ulpgwgfpgkilsaizarym`, project URL `https://ulpgwgfpgkilsaizarym.supabase.co`.
+- Region West EU (Ireland), compute NANO, dashboard status Healthy.
+- API keys: the project uses the new key format. The publishable key starts `sb_publishable_`
+  and is safe in the browser; the secret key starts `sb_secret_` and must only ever be used
+  server-side. Legacy anon/service_role keys still exist and are being retired in early 2027.
+- Auth: Email provider enabled. "Confirm email" is ON, so signup requires the confirmation link.
+  No custom SMTP is configured, so templates are Supabase's defaults and cannot be edited until
+  SMTP is set up.
+- Auth email rate limit, read from the project's own Rate Limits page: **2 emails per hour**.
+  SMS limit 30/hour (unused). Token refresh 150/hour, verifications 30/hour.
+
+## Email sending (decided, see DECISIONS.md)
+
+Brevo is parked: its SMTP keys are gated behind a phone verification the user will not do.
+The build runs on Supabase's built-in auth mail (2 emails/hour, auth emails only) as the bridge.
+Mailjet stays in reserve. This matters for the email phase: do not design around Brevo SMTP.
+
+## Vercel
+
+- Hobby plan, team `safqa` (slug `safqa5`), no card.
+- Vercel CLI 68.7.0 runs in this environment (`npx vercel@latest --version`).
+- GitHub is blocked from here (DataDome "Access is temporarily restricted" on two browser
+  configs), so phase 18's "import the Git repository" route cannot be followed as written.
+  The fallback is a direct CLI upload of the local folder once a token is created at
+  `vercel.com/account/tokens`. Tell me when the deploy phase starts and I will create the
+  token and run the deploy, rather than changing the phase instructions yourself.
