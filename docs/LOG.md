@@ -188,3 +188,9 @@ Types regenerated: lib/database.types.ts is now 416 lines with all six tables.
 - 40.2 the browse skeleton follows the card layout. It lives at app/(public)/businesses/(browse)/loading.tsx, not at businesses/loading.tsx, because a boundary at the segment root also wraps the detail page and would take its 404 away (see phase 36).
 - 40.3 ActionState.fieldErrors widened to Record<string, string[] | undefined> and one components/form-message.tsx renders every action error or success; the purchase request form uses it.
 - Verified in the browser: a deliberately throwing page (added for the test, then deleted and the app rebuilt) rendered the Arabic error screen with "حصلت مشكلة", the retry button and a digest code. A missing listing answers 404 with the browse button. The list and a real listing still answer 200 after the cleanup build.
+
+### Phase 41 - tests (41.1 and 41.2 verified; 41.3 and 41.4 still open)
+- 41.1 vitest installed with --legacy-peer-deps (vitest 5 wants @types/node 22+, the project pins 20) and vite installed explicitly for the same reason. vitest.config.ts aliases @ to the project root with process.cwd(), not __dirname, because the config loads as ESM.
+- 41.2 tests/business-schema.test.ts (4 cases) and tests/valuation.test.ts (5 cases). npx vitest run: 2 files, 9 tests, all passed, in under a second.
+- 41.4 .github/workflows/ci.yml written (lint, tsc, vitest on every push). NOT verified: it has not run on GitHub yet.
+- 41.3 NOT DONE: the Playwright browser journey. Playwright and its Chromium are not installed. The same two journeys (a visitor browses and opens a listing, a visitor is sent to /login from /requests) have been exercised repeatedly through scripts/e2e.mjs in headless Chrome against the production build, but not as a Playwright spec.
