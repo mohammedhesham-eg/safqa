@@ -1,0 +1,17 @@
+import { chromium } from "@playwright/test";
+import { readFileSync } from "node:fs";
+const env = Object.fromEntries(readFileSync("/tmp/safqa-29b.txt","utf8").trim().split("\n").map(l=>l.split("=")));
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1280, height: 1000 } });
+await page.goto("https://safqa-woad.vercel.app/register", { waitUntil: "load" });
+await page.waitForTimeout(1500);
+await page.getByRole("button", { name: "عايز أبيع" }).click();
+await page.fill("#fullName", "Safqa Test Seller B");
+await page.fill("#email", env.email);
+await page.fill("#password", env.password);
+await page.getByRole("button", { name: "إنشاء الحساب" }).click();
+await page.waitForTimeout(5000);
+const text = await page.innerText("body");
+await page.screenshot({ path: "docs/shots/signup-result.png" });
+console.log(JSON.stringify({ url: page.url(), text: text.slice(0, 600) }, null, 1));
+await browser.close();

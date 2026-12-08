@@ -59,3 +59,11 @@ The user first refused a postal address and refused the Gmail-sender workaround,
 - DDL runs through the Supabase Management API (`POST /v1/projects/<ref>/database/query`) with a project-scoped, 7-day access token, not by hand in the SQL Editor. Same SQL as the protocol, applied verbatim.
 - Tables created that way do not get the default role grants the SQL Editor applies, so `grant all on all tables/routines/sequences in schema public to anon, authenticated, service_role` plus the matching `alter default privileges` was added once. Without it the REST API answers 42501 instead of applying RLS. RLS still gates every row.
 - The self-approval guard (`protect_review_fields`) can only be tested with a real signed-in seller, so that check waits for the auth phase.
+
+## 2026-12-08 - no spending at all (user decision)
+The user's words: "مش هدفع". No domain, no paid email provider, no paid plan of any kind. Consequences, accepted on purpose:
+- The site stays on the free Vercel URL (https://safqa-woad.vercel.app).
+- Seller approve/reject emails and the admin purchase-request email stay unverified and are not treated as a delivery blocker, because the state is visible in the seller's own dashboard and in /admin/requests. The send path exists and is wrapped so a missing provider can never break a database change.
+- Auth emails come from Supabase's built-in free mailer: 2 per hour per project, no custom sender.
+- The GitHub repository is pending the user's answer and nothing is blocked on it.
+- Free tier keeps no automatic database backups, so the weekly manual backup in docs/LOG.md is the only safety net.
