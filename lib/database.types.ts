@@ -231,8 +231,9 @@ export type Database = {
       }
       purchase_requests: {
         Row: {
+          budget_egp: number | null
           business_id: string
-          buyer_country: string
+          buyer_country: string | null
           buyer_id: string
           contact_phone: string | null
           created_at: string
@@ -242,8 +243,9 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          budget_egp?: number | null
           business_id: string
-          buyer_country: string
+          buyer_country?: string | null
           buyer_id: string
           contact_phone?: string | null
           created_at?: string
@@ -252,8 +254,9 @@ export type Database = {
           status?: string
         }
         Update: {
+          budget_egp?: number | null
           business_id?: string
-          buyer_country?: string
+          buyer_country?: string | null
           buyer_id?: string
           contact_phone?: string | null
           created_at?: string

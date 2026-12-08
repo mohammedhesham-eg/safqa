@@ -164,3 +164,13 @@ Types regenerated: lib/database.types.ts is now 416 lines with all six tables.
 - Verified with the buyer account in headless Chrome: the button read "احفظ ♡", one press turned it into "محفوظ ♥" with the URL unchanged, a full reload still showed "محفوظ ♥", /favorites listed the Cafe, and a second press took it back to "احفظ ♡" with /favorites showing the empty message.
 - Verified the unpublished rule for real: with the Cafe favorited, its status was moved to pending and /favorites showed the empty message; the listing was then restored to approved with published_at set, and the protect_review_fields trigger was re-enabled after the restore. Note for later: that trigger blocks moving a listing to approved/rejected without an admin, but it does not block moving one back to pending.
 - Guest /favorites answers 307 to /login.
+
+### Phase 38 - purchase request (verified live, except the two emails)
+- Schema change first, because the phase 27 table did not match what the request needs: added budget_egp, dropped NOT NULL from buyer_country, widened the status check to include rejected, and added a unique index on (business_id, buyer_id). lib/database.types.ts updated by hand to match.
+- 38.1 lib/schemas/purchase-request.ts and lib/actions/purchase-request.ts. The listing is re-read as approved inside the action, a seller cannot request their own listing, and a duplicate hits the unique index whose 23505 is translated instead of thrown. phone maps to contact_phone.
+- 38.2 app/(public)/businesses/[id]/request/page.tsx plus request-form.tsx, Arabic labels and messages.
+- 38.5 app/(public)/requests/page.tsx, the buyer's own requests with Arabic status labels.
+- Verified with the buyer account in headless Chrome: guest on the request page answers 307 to /login with next back to the request; a 6 character message was refused under the field itself; a proper message with budget 700,000 and a phone number rendered "الطلب اتبعت"; /requests listed the Cafe with "وصلنا"; sending again on the same listing rendered the duplicate message.
+- Database after the run: exactly one row, status new, budget_egp 700000, contact_phone +201033036487, message 92 characters.
+- RLS check with a second real account: signed in as the seller, /requests shows the empty state and no listing title.
+- NOT VERIFIED: 38.3 and 38.4, the two emails. There is no mail provider configured (no BREVO_API_KEY, no ADMIN_EMAIL), so the sends are skipped and any throw is caught, which is why the request still saved. These stay open until an email provider exists.
