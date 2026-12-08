@@ -144,3 +144,15 @@ Types regenerated: lib/database.types.ts is now 416 lines with all six tables.
   - /businesses lists the approved Cafe in Maadi and does not list the rejected Pharmacy in Nasr City.
   - ?governorate=Cairo keeps the Cafe; ?governorate=Giza returns the empty state; ?q=Pharmacy returns the empty state (the only Pharmacy listing is rejected, which proves the status filter holds); ?max=500000 returns the empty state against an 850,000 listing.
   - Pagination tested with 12 temporary approved listings inserted for the test and deleted right after: page 1 showed 12 cards and no Cafe, page 2 showed the Cafe, and both buttons were present. After cleanup the list is back to one listing and the pager renders nothing.
+
+### Phase 36 - business page (verified live)
+- 36.1 app/(public)/businesses/[id]/page.tsx: published listings only, everything the buyer needs, Arabic labels from the constant maps.
+- 36.2 gallery.tsx: all photos in upload order, nothing rendered when a listing has none.
+- 36.3 contact.tsx: only the social links from social_links. Nothing on a public page reads business_documents.
+- 36.4 purchase-cta.tsx: guest gets "sign in", the seller gets "this is your listing", a signed-in buyer gets the request button and the no-payment note.
+- Verified against the production build with real sessions driven in headless Chrome:
+  - Approved listing: 200, title and all data rendered, the gallery photo loads from the public bucket (200 image/png), and the page references the documents bucket zero times.
+  - Rejected listing, a draft listing and a random id: all three answer a real 404 status with the Arabic not-found page.
+  - Guest CTA shows "سجّل دخولك عشان تبعت طلب شراء"; signed in as the seller the page says "ده بيزنسك إنت" and no request button; signed in as the buyer it shows "اطلب الشراء" with the no-payment note.
+  - A temporary approved listing with no photos rendered no gallery at all (zero img tags), then was deleted.
+- Deviation that mattered: in Next 16 the public loading skeleton wrapped the whole (public) group in a Suspense boundary, so the shell was streamed with status 200 before the page resolved and notFound() could not change it. The skeleton moved to app/(public)/businesses/(browse)/loading.tsx so it covers the list only, and the detail route now answers a true 404.
