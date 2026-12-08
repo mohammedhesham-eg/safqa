@@ -174,3 +174,11 @@ Types regenerated: lib/database.types.ts is now 416 lines with all six tables.
 - Database after the run: exactly one row, status new, budget_egp 700000, contact_phone +201033036487, message 92 characters.
 - RLS check with a second real account: signed in as the seller, /requests shows the empty state and no listing title.
 - NOT VERIFIED: 38.3 and 38.4, the two emails. There is no mail provider configured (no BREVO_API_KEY, no ADMIN_EMAIL), so the sends are skipped and any throw is caught, which is why the request still saved. These stay open until an email provider exists.
+
+### Phase 39 - admin dashboard (verified live)
+- 39.1 app/(admin)/admin/page.tsx: four counters (pending, approved, new requests, users), each card a link to its page.
+- 39.2 policy profiles_admin_update for admins, plus app/(admin)/admin/users/page.tsx. Promotion to admin still happens in SQL only, by design.
+- 39.3 app/(admin)/admin/businesses/page.tsx: every listing with any status, Arabic status labels, each title linking to the review page.
+- 39.4 app/(admin)/admin/requests/page.tsx, status-form.tsx and lib/actions/request-status.ts. buyer_id references auth.users, not profiles, so buyer names and emails are fetched in a second query instead of an embed.
+- Verified signed in as the admin: the four numbers on /admin read 0 / 1 / 1 / 4 and match the database exactly; /admin/users lists 4 rows with admin, seller and buyer roles; /admin/businesses shows both the approved Cafe and the rejected Pharmacy with Arabic labels; /admin/requests shows the real request with the buyer's phone and the 700,000 budget; changing its status to contacted saved and the row then read "اتواصلنا".
+- Verified the other direction: signed in as the buyer, /admin redirects to /dashboard, and /requests now reads "كلمناك" for that request.
