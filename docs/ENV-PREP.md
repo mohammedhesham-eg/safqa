@@ -45,6 +45,9 @@ Mailjet stays in reserve. This matters for the email phase: do not design around
   brand page, nothing more. So the deploy phase is about env vars and redeploying, not about
   first setup: `vercel env add` for the three NEXT_PUBLIC_* values (or the dashboard), then
   `vercel deploy --prod`.
+- The three `NEXT_PUBLIC_*` variables are already set in the Vercel project for the Production
+  environment (`vercel env ls` shows them). After code lands, a `vercel deploy --prod` is enough;
+  there is no need to re-enter them.
 - Left over from phase 3 and still visible on the live URL: the page title is "Create Next App"
   (layout metadata never changed) and IBM Plex Sans Arabic is not loaded yet, so the Arabic
   falls back to a system font.
