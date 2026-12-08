@@ -104,3 +104,11 @@ Types regenerated: lib/database.types.ts is now 416 lines with all six tables.
 - Page-level signup exercised for real in headless Chrome against the dev server (scripts/e2e.mjs drives Chrome over CDP): role toggle clicked, fields filled, submit pressed, and the server action's answer rendered in the form. The answer was "email rate limit exceeded" because the two free emails for that hour were already used at 22:44, which is the measured limit doing its job. Provider errors are now mapped to Arabic in registerAction.
 - Phase 30 code done: lib/actions/password.ts, app/(auth)/forgot-password/page.tsx, app/(auth)/reset-password/page.tsx. The reset link goes through /auth/callback?next=/reset-password so it stays inside the redirect allow list that already exists.
 - Still to verify with a real email (needs the hourly window to reset, ~23:44 EET): signup from the page end to end, and the five-step password reset walkthrough.
+
+### Phase 31 - seller adds a business (done, verified against the live database)
+- 31.1: lib/constants.ts (governorates, industries, countries plus Arabic label maps) and lib/schemas/business.ts with Arabic messages and the partial-sale refinement.
+- 31.2: lib/actions/business.ts. seller_id comes from the session claims, never from the form; the insert always starts as a draft.
+- 31.3: app/(seller)/seller/businesses/new/page.tsx in Arabic, with the partial-sale share field appearing only for a partial sale.
+- Verified with a real signed-in seller account driven in headless Chrome: login, open the form, fill it, submit, and land on /seller/businesses/<id>/documents. The row is in the database as draft with asking_price_egp 850000 and the seller's own profile role 'seller'.
+- Security check that matters: the same form submitted while signed in as a buyer is refused by RLS ("مقدرناش نحفظ البيزنس") and no row is created, because businesses_insert_own requires the profile role to be seller.
+- Test accounts (created with the Admin API, confirmed without spending an email): seller mhmdhesham724+safqaseller@gmail.com, buyer mhmdhesham724+safqatest@gmail.com. Passwords live in /tmp files only.

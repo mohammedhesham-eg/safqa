@@ -103,6 +103,19 @@ for (const step of job.steps) {
       return "clicked text";
     })()`);
     results.push({ clickText: step.clickText, out });
+  } else if (step.goto) {
+    await send("Page.navigate", { url: step.goto });
+    await sleep(step.wait ?? 1500);
+    results.push({ goto: step.goto, url: await evaluate("location.href") });
+  } else if (step.waitUrl) {
+    const deadline = Date.now() + (step.timeoutMs ?? 15000);
+    let href = "";
+    while (Date.now() < deadline) {
+      href = await evaluate("location.href");
+      if (href.includes(step.waitUrl)) break;
+      await sleep(400);
+    }
+    results.push({ waitUrl: step.waitUrl, url: href });
   } else if (step.waitText) {
     const deadline = Date.now() + (step.timeoutMs ?? 15000);
     let found = false;
