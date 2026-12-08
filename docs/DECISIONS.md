@@ -11,6 +11,7 @@
 | 7 | Valuation badge has exactly three values: غالي / سعر عادل / لقطة, each with a one-line reason from the admin. | agent | Protocol rule 25 |
 | 8 | An unregistered business can list only with at least one official document (commercial register or tax card); otherwise it stays draft. | agent | Protects the trust promise |
 | 9 | Email provider is Brevo with a verified sender address, not Resend. | main, corrected by Claude | No domain, and the protocol's own note (phase 28) says Brevo with a verified sender is the only free path that reaches strangers without one. Not a deviation from rule 26: rule 26 only requires that emails actually arrive, and delivery gets tested to two different addresses in the email phase, stopping if it does not work |
+| 11 | ~~Email provider: Mailjet, free plan, Gmail sender.~~ Superseded 2026-12-08 13:04 by the user's decision to finish Brevo with his own address (row 9 stands). | agent, researched, then reversed by the user | Mailjet was picked because it asks for no postal address, but the user rejected the Gmail-sender workaround ("مش عايزين حل مؤقت") and then chose to give his own address on Brevo instead. Mailjet and the domain track are on hold, not deleted. |
 | 10 | Brand direction 1 ("التحقق" — ص with a check-mark tail), borrowing warmth from direction 2 in imagery and the numbers-first treatment from direction 3 on the business page. | agent, in the user's absence | Trust in a foreign buyer is the core problem; flagged to main as a taste call |
 
 ## Environment facts given to Claude
@@ -23,4 +24,12 @@
 - Supabase: created, project `safqa-eu` ref `ulpgwgfpgkilsaizarym` (West EU Ireland, FREE). Login and DB password in the vault.
 - Vercel: created 2026-12-08 via email code, Hobby plan (free, no trial), team `safqa` slug `safqa5`. Sign-in is by email code, so the session lives in the browser profile rather than the vault.
 - GitHub: not created yet. The signup page returns a DataDome "Access is temporarily restricted" page on this browser config; retry on another config later, or deploy without GitHub (Vercel CLI uploads a local folder).
-- Brevo: not created yet.
+- Brevo: account created, email verified, and back in play as of 13:04 on 2026-12-08 — the user agreed to put his own address in. Sign-in re-verified the same day; the onboarding step `onboarding.brevo.com/account/register/complete-profile` asks exactly four fields: Address, Postal code, City, Country, and states plainly that every email will carry that address. Waiting on main to forward the address. Next screen after it is plan selection.
+- Mailjet: account created 2026-12-08 on his email, free plan (6,000/month, 200/day), email verified. No postal address asked. On hold at main's instruction while Brevo is finished; do not delete it.
+- Research on the alternatives (SendGrid, Resend, MailerSend, SMTP2GO, Elastic Email, Supabase built-in) is in the report to main: only Mailjet and SMTP2GO avoid a postal address; SMTP2GO needs an SMS code to his phone.
+
+## Email domain (on hold, researched 2026-12-08)
+The user first refused a postal address and refused the Gmail-sender workaround, asking for a real domain; two routes were researched and reported to main. At 13:04 he changed course and said to use his own address on Brevo, so this track is held, not abandoned: it becomes live again only if Brevo's footer address proves unacceptable in practice.
+- Free: free domain from DigitalPlat (.dpdns.org / .us.kg, supports custom nameservers) or eu.org (manual approval, slow), plus Cloudflare free DNS, plus Mailjet domain validation by TXT record. No card and no postal address. Blocked in practice by DigitalPlat needing a GitHub account, and GitHub signup is blocked from this environment.
+- Paid: about $11.81/year for a .com at Porkbun, paid by the client's card or an Egyptian prepaid card in his name. Cloudflare DNS free, and Resend (3,000/month, 100/day, no address) becomes usable once we own a domain.
+- Do not buy anything and do not sign up for anything paid until the user decides.
