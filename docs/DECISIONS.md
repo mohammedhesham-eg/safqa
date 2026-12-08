@@ -23,6 +23,7 @@
 ## Accounts (all free tiers, user's email mhmdhesham724@gmail.com, no card anywhere)
 - Supabase: created, project `safqa-eu` ref `ulpgwgfpgkilsaizarym` (West EU Ireland, FREE). Login and DB password in the vault.
 - Vercel: created 2026-12-08 via email code, Hobby plan (free, no trial), team `safqa` slug `safqa5`. Sign-in is by email code, so the session lives in the browser profile rather than the vault.
+- Vercel CLI runs in this environment: `npx vercel@latest --version` returns 68.7.0. So the deploy does not have to go through GitHub; once a token is created on vercel.com/account/tokens (the account already holds one older token whose value was never saved) the CLI can deploy a local folder directly. This is the fallback for phase 18 while GitHub signup stays blocked.
 - GitHub: not created yet. The signup page returns a DataDome "Access is temporarily restricted" page on this browser config; retry on another config later, or deploy without GitHub (Vercel CLI uploads a local folder).
 - Brevo: **done 2026-12-08 13:08** — account created, email verified, organization address submitted, Free plan active, sender `Safqa <mhmdhesham724@gmail.com>` shows Verified. No card anywhere.
   - Address entered (the user's own words: work housing in Cairo next to El Demerdash): `Next to El Demerdash Hospital (Ain Shams University Hospitals), Abbassia` / postal code `11517` / `Cairo` / `Egypt`.
