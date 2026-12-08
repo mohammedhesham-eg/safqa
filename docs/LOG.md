@@ -66,3 +66,16 @@
 
 
 ## الأسبوع 3
+
+### Phase 27 - schema and RLS (done, verified against the live database)
+Applied 27.1 to 27.6 as written, through the Supabase Management API (SQL Editor equivalent), then verified with catalog queries:
+- tables: business_documents, business_photos, businesses, favorites, profiles, purchase_requests
+- enums: user_role, business_status, sale_type, valuation
+- RLS enabled on all six tables
+- policies: profiles 2, businesses 4, business_documents 3, business_photos 3, favorites 3, purchase_requests 3
+- indexes: businesses_status_idx, businesses_governorate_idx, businesses_seller_idx, purchase_requests_business_idx
+- triggers: on_auth_user_created, profiles_prevent_role_change, businesses_protect_review_fields, businesses_set_updated_at
+- functions: handle_new_user, is_admin, prevent_role_change, protect_review_fields, set_updated_at
+- businesses has 0 rows
+Behaviour test through the REST API with the publishable key: anon select on businesses returns [] (200), anon insert is rejected with "new row violates row-level security policy".
+Types regenerated: lib/database.types.ts is now 416 lines with all six tables.

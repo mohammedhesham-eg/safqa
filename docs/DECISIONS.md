@@ -54,3 +54,8 @@ The user first refused a postal address and refused the Gmail-sender workaround,
 - Brand palette mapped onto shadcn tokens in `:root` (primary #0F766E, foreground #0B1F3A, border #E2E8F0, destructive #B91C1C, accent/warning #B45309). Extra tokens `--color-ink/surface/warning/warm` available as utilities.
 - RTL gotcha: Latin sentences inside an RTL page put the trailing period on the left. Any English-only block needs `dir="ltr"`.
 - `app/design/page.tsx` is internal and must be deleted before the public deploy.
+
+## Phase 27 notes
+- DDL runs through the Supabase Management API (`POST /v1/projects/<ref>/database/query`) with a project-scoped, 7-day access token, not by hand in the SQL Editor. Same SQL as the protocol, applied verbatim.
+- Tables created that way do not get the default role grants the SQL Editor applies, so `grant all on all tables/routines/sequences in schema public to anon, authenticated, service_role` plus the matching `alter default privileges` was added once. Without it the REST API answers 42501 instead of applying RLS. RLS still gates every row.
+- The self-approval guard (`protect_review_fields`) can only be tested with a real signed-in seller, so that check waits for the auth phase.

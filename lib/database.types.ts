@@ -14,16 +14,272 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      business_documents: {
+        Row: {
+          business_id: string
+          created_at: string
+          file_name: string
+          id: string
+          kind: string
+          storage_path: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          file_name: string
+          id?: string
+          kind: string
+          storage_path: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          file_name?: string
+          id?: string
+          kind?: string
+          storage_path?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_documents_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      business_photos: {
+        Row: {
+          business_id: string
+          created_at: string
+          id: string
+          position: number
+          storage_path: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          id?: string
+          position?: number
+          storage_path: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          id?: string
+          position?: number
+          storage_path?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_photos_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      businesses: {
+        Row: {
+          asking_price_egp: number
+          assets_included: string | null
+          city: string | null
+          created_at: string
+          description: string
+          employees: number | null
+          established_year: number | null
+          governorate: string
+          id: string
+          industry: string
+          monthly_profit_egp: number | null
+          monthly_revenue_egp: number | null
+          published_at: string | null
+          rejection_reason: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          sale_type: Database["public"]["Enums"]["sale_type"]
+          seller_id: string
+          share_percent: number | null
+          social_links: NonNullable<Json>
+          status: Database["public"]["Enums"]["business_status"]
+          title: string
+          updated_at: string
+          valuation: Database["public"]["Enums"]["valuation"] | null
+          valuation_note: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          asking_price_egp: number
+          assets_included?: string | null
+          city?: string | null
+          created_at?: string
+          description: string
+          employees?: number | null
+          established_year?: number | null
+          governorate: string
+          id?: string
+          industry: string
+          monthly_profit_egp?: number | null
+          monthly_revenue_egp?: number | null
+          published_at?: string | null
+          rejection_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          sale_type?: Database["public"]["Enums"]["sale_type"]
+          seller_id: string
+          share_percent?: number | null
+          social_links?: NonNullable<Json>
+          status?: Database["public"]["Enums"]["business_status"]
+          title: string
+          updated_at?: string
+          valuation?: Database["public"]["Enums"]["valuation"] | null
+          valuation_note?: string | null
+        }
+        Update: {
+          asking_price_egp?: number
+          assets_included?: string | null
+          city?: string | null
+          created_at?: string
+          description?: string
+          employees?: number | null
+          established_year?: number | null
+          governorate?: string
+          id?: string
+          industry?: string
+          monthly_profit_egp?: number | null
+          monthly_revenue_egp?: number | null
+          published_at?: string | null
+          rejection_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          sale_type?: Database["public"]["Enums"]["sale_type"]
+          seller_id?: string
+          share_percent?: number | null
+          social_links?: NonNullable<Json>
+          status?: Database["public"]["Enums"]["business_status"]
+          title?: string
+          updated_at?: string
+          valuation?: Database["public"]["Enums"]["valuation"] | null
+          valuation_note?: string | null
+        }
+        Relationships: []
+      }
+      favorites: {
+        Row: {
+          business_id: string
+          created_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "favorites_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          country: string
+          created_at: string
+          full_name: string | null
+          governorate: string | null
+          id: string
+          phone: string | null
+          role: Database["public"]["Enums"]["user_role"]
+        }
+        ComputedFields: never
+        Insert: {
+          country?: string
+          created_at?: string
+          full_name?: string | null
+          governorate?: string | null
+          id: string
+          phone?: string | null
+          role?: Database["public"]["Enums"]["user_role"]
+        }
+        Update: {
+          country?: string
+          created_at?: string
+          full_name?: string | null
+          governorate?: string | null
+          id?: string
+          phone?: string | null
+          role?: Database["public"]["Enums"]["user_role"]
+        }
+        Relationships: []
+      }
+      purchase_requests: {
+        Row: {
+          business_id: string
+          buyer_country: string
+          buyer_id: string
+          contact_phone: string | null
+          created_at: string
+          id: string
+          message: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          buyer_country: string
+          buyer_id: string
+          contact_phone?: string | null
+          created_at?: string
+          id?: string
+          message: string
+          status?: string
+        }
+        Update: {
+          business_id?: string
+          buyer_country?: string
+          buyer_id?: string
+          contact_phone?: string | null
+          created_at?: string
+          id?: string
+          message?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_requests_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      business_status: "draft" | "pending" | "approved" | "rejected"
+      sale_type: "full" | "partial"
+      user_role: "seller" | "buyer" | "admin"
+      valuation: "overpriced" | "bargain" | "below_value"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +406,11 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      business_status: ["draft", "pending", "approved", "rejected"],
+      sale_type: ["full", "partial"],
+      user_role: ["seller", "buyer", "admin"],
+      valuation: ["overpriced", "bargain", "below_value"],
+    },
   },
 } as const
