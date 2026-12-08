@@ -33,6 +33,13 @@ export async function registerAction(
   });
 
   if (error) {
+    const message = error.message.toLowerCase();
+    if (message.includes("rate limit")) {
+      return { error: "بعتنا إيميلات كتير في وقت قصير. جرّب تاني بعد شوية." };
+    }
+    if (message.includes("already registered")) {
+      return { error: "الإيميل ده متسجل قبل كده. جرّب تدخل أو تعمل استرجاع باسورد." };
+    }
     return { error: error.message };
   }
 
