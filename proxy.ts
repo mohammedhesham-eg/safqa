@@ -1,6 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+const sellerRoutes = ["/seller"];
+const buyerRoutes = ["/dashboard", "/favorites"];
+const adminRoutes = ["/admin"];
+const authRoutes = ["/login", "/register", "/forgot-password"];
+
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
@@ -24,7 +29,31 @@ export async function proxy(request: NextRequest) {
     }
   );
 
-  await supabase.auth.getClaims();
+  const { data } = await supabase.auth.getClaims();
+  const path = request.nextUrl.pathname;
+  const isSignedIn = Boolean(data?.claims);
+
+  const needsAuth =
+    sellerRoutes.some((route) => path.startsWith(route)) ||
+    buyerRoutes.some((route) => path.startsWith(route)) ||
+    adminRoutes.some((route) => path.startsWith(route));
+
+  const redirectTo = (target: string) => {
+    const url = request.nextUrl.clone();
+    url.pathname = target;
+    url.search = "";
+    const redirectResponse = NextResponse.redirect(url);
+    response.cookies.getAll().forEach((cookie) => redirectResponse.cookies.set(cookie));
+    return redirectResponse;
+  };
+
+  if (!isSignedIn && needsAuth) {
+    return redirectTo("/login");
+  }
+
+  if (isSignedIn && authRoutes.includes(path)) {
+    return redirectTo("/dashboard");
+  }
 
   return response;
 }

@@ -89,3 +89,12 @@ Types regenerated: lib/database.types.ts is now 416 lines with all six tables.
 - 28.5 done: lib/emails.ts with 5 Arabic templates, each calling sendEmail.
 - 28.6 cannot run: no way to send a real message, so inbox/Spam and mail-tester checks are pending.
 - .env.example carries BREVO_API_KEY, EMAIL_FROM, EMAIL_FROM_NAME, ADMIN_EMAIL as empty placeholders. Nothing to put in Vercel yet.
+
+### Phase 29 - signup and confirmation (mostly done, page-level flow pending)
+- 29.2 done: lib/schemas/auth.ts (Arabic messages, zod 4.6.7) and lib/actions/types.ts.
+- 29.3 done: lib/actions/auth.ts (register, login, logout server actions).
+- 29.4 done in code: app/(auth)/register/page.tsx, app/(auth)/login/page.tsx, app/auth/callback/route.ts, plus an (auth) layout. Arabic copy throughout.
+- 29.5 done: proxy.ts now does role-aware route protection (seller/buyer/admin groups, signed-in users bounced off auth pages).
+- Verified: typecheck 0, lint 0, production build lists /login, /register, /auth/callback. Signed out, /seller /dashboard /favorites /admin all answer 307 to /login. Both pages render Arabic.
+- Real signup verified end to end through the auth API with a real inbox: confirmation email arrived in the Gmail inbox in 3 seconds, the link confirmed the account, and the profiles trigger created the row with role=buyer.
+- STILL OPEN: Supabase redirect allow list is empty (`uri_allow_list: ""`), so an emailRedirectTo of /auth/callback is not accepted yet and the emailed link lands on the site root. Setting it needs auth config write permission, which the current build token does not have (403 auth_config_read). Do it from the dashboard: Site URL http://localhost:3000, redirect http://localhost:3000/auth/callback plus the Vercel domain callback. Then re-test the signup flow from /register, not from the API.
