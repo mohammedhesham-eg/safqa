@@ -93,7 +93,9 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
 
       <Gallery businessId={business.id} title={business.title} />
 
-      <p className="whitespace-pre-line leading-7">{business.description}</p>
+      <p dir="auto" className="whitespace-pre-line leading-7">
+        {business.description}
+      </p>
 
       <dl className="grid gap-3 rounded-lg border p-4 text-sm sm:grid-cols-3">
         <div>
@@ -117,7 +119,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
       {business.assets_included ? (
         <section className="space-y-1">
           <h2 className="font-medium">الأصول اللي بتتنقل</h2>
-          <p className="whitespace-pre-line text-sm text-muted-foreground">
+          <p dir="auto" className="whitespace-pre-line text-sm text-muted-foreground">
             {business.assets_included}
           </p>
         </section>
