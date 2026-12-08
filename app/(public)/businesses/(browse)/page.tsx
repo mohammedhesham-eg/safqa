@@ -1,4 +1,5 @@
 import { listPublishedBusinesses } from "@/lib/queries/businesses";
+import { brand } from "@/lib/brand";
 import { BusinessCard } from "@/components/business-card";
 import { FilterBar } from "@/components/filter-bar";
 import { Pagination } from "@/components/pagination";
@@ -10,7 +11,7 @@ function one(value: string | string[] | undefined) {
 }
 
 export const metadata = {
-  title: "بيزنسات للبيع | صفقة",
+  title: `بيزنسات للبيع | ${brand.nameAr}`,
   description: "بيزنسات للبيع في مصر، بعد مراجعة قبل العرض.",
 };
 

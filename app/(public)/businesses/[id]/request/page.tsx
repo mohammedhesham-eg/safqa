@@ -1,8 +1,9 @@
 import { notFound, redirect } from "next/navigation";
+import { brand } from "@/lib/brand";
 import { createClient } from "@/lib/supabase/server";
 import { RequestForm } from "./request-form";
 
-export const metadata = { title: "طلب شراء | صفقة" };
+export const metadata = { title: `طلب شراء | ${brand.nameAr}` };
 
 export default async function RequestPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

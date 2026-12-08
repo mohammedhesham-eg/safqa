@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { brand } from "@/lib/brand";
 import { createClient } from "@/lib/supabase/server";
 import { ValuationNote } from "@/components/valuation-note";
 import { GOVERNORATE_LABELS, INDUSTRY_LABELS } from "@/lib/constants";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   }
 
   return {
-    title: `${data.title} | صفقة`,
+    title: `${data.title} | ${brand.nameAr}`,
     description: data.description.slice(0, 155),
   };
 }

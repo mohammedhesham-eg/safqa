@@ -1,8 +1,9 @@
 import { redirect } from "next/navigation";
+import { brand } from "@/lib/brand";
 import { createClient } from "@/lib/supabase/server";
 import { BusinessCard } from "@/components/business-card";
 
-export const metadata = { title: "المفضلة | صفقة" };
+export const metadata = { title: `المفضلة | ${brand.nameAr}` };
 
 export default async function FavoritesPage() {
   const supabase = await createClient();

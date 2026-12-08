@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { brand } from "@/lib/brand";
 import { createClient } from "@/lib/supabase/server";
 
 const statusLabel: Record<string, string> = {
@@ -8,7 +9,7 @@ const statusLabel: Record<string, string> = {
   rejected: "مش ماشي",
 };
 
-export const metadata = { title: "طلباتي | صفقة" };
+export const metadata = { title: `طلباتي | ${brand.nameAr}` };
 
 export default async function MyRequestsPage() {
   const supabase = await createClient();
