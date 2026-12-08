@@ -14,6 +14,11 @@
 | 11 | ~~Email provider: Mailjet, free plan, Gmail sender.~~ Superseded 2026-12-08 13:04 by the user's decision to finish Brevo with his own address (row 9 stands). | agent, researched, then reversed by the user | Mailjet was picked because it asks for no postal address, but the user rejected the Gmail-sender workaround ("مش عايزين حل مؤقت") and then chose to give his own address on Brevo instead. Mailjet and the domain track are on hold, not deleted. |
 | 10 | Brand direction 1 ("التحقق" — ص with a check-mark tail), borrowing warmth from direction 2 in imagery and the numbers-first treatment from direction 3 on the business page. | agent, in the user's absence | Trust in a foreign buyer is the core problem; flagged to main as a taste call |
 
+## Claude free-tier limit (log)
+- 2026-12-08 12:20 EET: window spent, resumed 17:20.
+- 2026-12-08 17:26: the phase 4.1 output was posted in the chat, but Claude's reply never loaded: the app says "You are out of free messages until 10:20 PM". The message is in the chat unanswered, so at 22:20 it only needs a nudge, not a resend of the output.
+- Plan around five-hour windows and set a wake for the reset instead of polling.
+
 ## Environment facts given to Claude
 - Linux + bash, Node 22 (the protocol assumes Windows/PowerShell).
 - Supabase free project: `safqa-eu`, ref `ulpgwgfpgkilsaizarym`, region West EU (Ireland). The earlier Americas project `safqa`, ref `ysyrajbuxstacmtdzkle`, is empty and unused; it exists only because the create form rejected a duplicate project name, and it should be deleted when the dashboard cooperates.
