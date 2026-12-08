@@ -17,6 +17,8 @@
 ## Claude free-tier limit (log)
 - 2026-12-08 12:20 EET: window spent, resumed 17:20.
 - 2026-12-08 17:26: the phase 4.1 output was posted in the chat, but Claude's reply never loaded: the app says "You are out of free messages until 10:20 PM". The message is in the chat unanswered, so at 22:20 it only needs a nudge, not a resend of the output.
+- 2026-12-08 22:20: window opened. Claude had answered the 17:26 message with the phase 4.2 command: `npx shadcn@latest init --template next --base radix --css-variables --rtl --no-pointer --no-monorepo --yes` (base radix chosen because the protocol code uses asChild). It ran and stopped on an interactive preset prompt (Nova - Lucide / Geist, Vega, Maia, Lyra, Mira, Luma, Sera, Rhea, Custom); Claude's rule is not to pick it ourselves. The question was sent at 22:22 and the reply was cut by the limit: out of free messages until 2026-12-09 03:20. So one window produced one message and no completed step.
+- Free tier is locked to Sonnet 5.5; other models are Pro-only. At one exchange per five-hour window, 28 phases take weeks. Reported to main with the options (Pro $20/mo, keep grinding, or change builder).
 - Plan around five-hour windows and set a wake for the reset instead of polling.
 
 ## Environment facts given to Claude
