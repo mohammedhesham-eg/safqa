@@ -15,11 +15,16 @@ export function SiteHeader() {
         <Link href="/" className="font-semibold text-ink">
           {brand.nameAr}
         </Link>
-        <nav className="flex items-center gap-1">
-          {links.map((link) => (
-            <Button key={link.href} asChild variant="ghost" size="sm">
-              <Link href={link.href}>{link.label}</Link>
-            </Button>
+        <nav className="flex items-center gap-2">
+          {links.map((link, index) => (
+            <span key={link.href} className="flex items-center gap-2">
+              {index > 0 ? (
+                <span aria-hidden className="text-muted-foreground/40">·</span>
+              ) : null}
+              <Button asChild variant="ghost" size="sm" className="px-3">
+                <Link href={link.href}>{link.label}</Link>
+              </Button>
+            </span>
           ))}
         </nav>
       </div>
